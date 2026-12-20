@@ -60,27 +60,39 @@ Press **5**, select an app and press **Enter** to see its history. Press **q** t
 
 ## Install
 
-Pick one installation method. The core monitor uses the Python standard library. For a release download, get [SHA256SUMS](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/SHA256SUMS) alongside your chosen file. Run the verification command in that directory and check that the file you chose reports **OK** before installing.
+Pick one installation method. The core monitor uses the Python standard library.
+
+The commands for Fedora, Debian and Ubuntu use `curl` to show download progress and errors. Run them in an empty directory. Installation starts only after the package passes its checksum check.
+
+For manual downloads, save [SHA256SUMS](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/SHA256SUMS) alongside your file. Run `sha256sum --check --ignore-missing SHA256SUMS` in that directory and confirm your file reports **OK** before using it.
 
 ### Fedora
 
-Download the [Fedora RPM](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher-0.2.0-1.noarch.rpm).
-
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS
-sudo dnf install ./the-watcher-0.2.0-1.noarch.rpm
-the-watcher --demo
+release=https://github.com/a1bext/the-watcher/releases/download/v0.2.0
+pkg=the-watcher-0.2.0-1.noarch.rpm
+curl -fL --progress-bar -O "$release/$pkg" &&
+  curl -fsSL -O "$release/SHA256SUMS" &&
+  awk -v pkg="$pkg" '$2 == pkg' SHA256SUMS | sha256sum --check - &&
+  sudo dnf install "./$pkg" &&
+  the-watcher --demo
 ```
+
+[Download the Fedora RPM manually](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher-0.2.0-1.noarch.rpm)
 
 ### Debian and Ubuntu
 
-Download the [Debian package](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher_0.2.0-1_all.deb).
-
 ```sh
-sha256sum --check --ignore-missing SHA256SUMS
-sudo apt install ./the-watcher_0.2.0-1_all.deb
-the-watcher --demo
+release=https://github.com/a1bext/the-watcher/releases/download/v0.2.0
+pkg=the-watcher_0.2.0-1_all.deb
+curl -fL --progress-bar -O "$release/$pkg" &&
+  curl -fsSL -O "$release/SHA256SUMS" &&
+  awk -v pkg="$pkg" '$2 == pkg' SHA256SUMS | sha256sum --check - &&
+  sudo apt install "./$pkg" &&
+  the-watcher --demo
 ```
+
+[Download the Debian package manually](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher_0.2.0-1_all.deb)
 
 ### Portable Python file
 
