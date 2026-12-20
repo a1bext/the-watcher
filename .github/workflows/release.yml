@@ -1,0 +1,40 @@
+name: Publish Linux release
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-linux
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify source and run Linux tests
+        env:
+          WATCHER_REQUIRE_LIVE: "1"
+        run: |
+          make check
+          make preview
+          git diff --exit-code -- docs/dashboard.svg
+      - name: Build and verify native packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends rpm rpm2cpio cpio
+          bash packaging/build.sh
+      - name: Publish this revision with the verified assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(python3 -B -c 'from watcher import __version__; print(__version__)')
+          (cd dist && sha256sum --check SHA256SUMS)
+          gh release create "v$version" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "The Watcher v$version" --notes-file "docs/releases/v$version.md" \
+            dist/the-watcher.pyz dist/*.rpm dist/*.deb dist/SHA256SUMS

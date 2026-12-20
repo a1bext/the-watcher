@@ -1,97 +1,226 @@
-# The Watcher
+<h1 align="center">THE WATCHER</h1>
 
-**Which apps just started talking to the network?** Set a baseline, open an app, then see each new peer as it appears in your terminal.
+<p align="center">
+  <img src="docs/watcher.webp" width="270" alt="The Watcher owl">
+</p>
 
-Linux · Python 3.10+ · Standard library only · No sudo required
+<h2 align="center">A privacy-focused network monitor for Linux</h2>
 
-![The Watcher running in demo mode, with traffic rates, masked IPs and a first-contact event](docs/dashboard.svg)
+<p align="center">
+  <strong>See which apps are online, who they contact and how much data they move.</strong><br>
+  Masked IPs by default · Session-only history · No account · No sudo for everyday use
+</p>
 
-*The preview uses synthetic traffic. The live dashboard starts empty and fills as your system reports activity.*
+<p align="center">
+  <a href="https://github.com/a1bext/the-watcher/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/a1bext/the-watcher?style=for-the-badge&amp;color=54e4bf&amp;labelColor=172536"></a>
+  <a href="https://github.com/a1bext/the-watcher/actions/workflows/test.yml"><img alt="Linux tests" src="https://img.shields.io/github/actions/workflow/status/a1bext/the-watcher/test.yml?branch=main&amp;style=for-the-badge&amp;label=Linux%20tests&amp;labelColor=172536"></a>
+  <a href="#install"><img alt="Python 3.10 or newer" src="https://img.shields.io/badge/Python-3.10%2B-90acff?style=for-the-badge&amp;labelColor=172536"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/License-MIT-54e4bf?style=for-the-badge&amp;labelColor=172536"></a>
+</p>
 
-## Try it in 30 seconds
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#sudo-and-system-wide-monitoring">Sudo</a> ·
+  <a href="#usage">Usage</a> ·
+  <a href="#keyboard-shortcuts">Keys</a> ·
+  <a href="docs/how-it-works.md">How it works</a>
+</p>
 
-Run these from the repository directory in a UTF-8 terminal.
+<p align="center">
+  <img src="docs/dashboard.svg" width="100%" alt="The Watcher demo with per-app TCP rates, masked first contacts and the new Usage tab">
+  <br><em>Demo data. Mint shows downloads and blue shows uploads.</em>
+</p>
+
+## Quick start
+
+Try the dashboard with synthetic traffic in a Linux terminal with Python 3.10 or newer.
 
 ```sh
-python3 the-watcher --demo
+git clone https://github.com/a1bext/the-watcher.git
+cd the-watcher
+./the-watcher --demo
 ```
 
-Press **3** for first contacts. Press **b** to take a fresh baseline. A simulated peer will appear within eight seconds at the default sampling speed. Press **q** to quit.
+Press **5**, select an app and press **Enter** to see its history. Press **q** to exit. Start a live session with `./the-watcher`.
 
-To monitor your session, run the same program without the demo flag.
+**Try this experiment.** Press **b** to remember current connections. Open an app, then press **3** to see new peers. Filter the table with **/** and the app's name. Press **r** to reveal addresses and again to mask them.
 
-```sh
-python3 the-watcher
-```
+## Highlights
 
-Press **b** before launching an app, then **3** to watch for changes. Use **/** to filter by process name. Press **r** to reveal numeric IPs, and press it again before sharing your screen.
-
-## What you can see
-
-| View | What it shows |
+| View | Question it answers |
 | --- | --- |
-| **1 · Apps** | Processes grouped by Linux process name, number of visible PIDs, sockets, distinct peers and measured TCP rates. Select an app and press Enter to see its sockets. |
-| **2 · Sockets** | Current-user TCP and connected UDP endpoints, including the remote port, protocol, PID and state. The selected row shows endpoint details. |
-| **3 · First contact** | The most recent 256 new combinations of app, protocol, peer IP and remote port since the baseline. Reconnecting from a different local port does not trigger another alert. |
-| **4 · History** | Up to 120 one-minute buckets of interface traffic, peak combined rate and first contacts. Closing the program clears the session. |
+| **1 · Apps** | Which process is using the most TCP bandwidth right now? |
+| **2 · Sockets** | Which peer, port, protocol and PID belong to a connection? |
+| **3 · First contact** | Which combinations of app, protocol, remote address and port appeared after I set the baseline? |
+| **4 · History** | When did traffic peak across my network interfaces? |
+| **5 · Usage** | How many TCP bytes did each app transfer during this session, including apps that have closed? |
 
-The top two rows show **all users' interface totals** inside your network namespace. Each sparkline scales independently over the last 120 available samples. Virtual adapters and VPNs can count some traffic twice. App rates cover only visible TCP sockets with two consecutive measurements. UDP traffic, unobserved short connections and transport overhead can all make these numbers differ.
+**New in v0.2** — per-app minute history, desktop notifications, offline country labels and an opt-in administrator view. [Read the release notes](docs/releases/v0.2.0.md).
 
-## Controls
+## Install
+
+Pick one installation method. The core monitor uses the Python standard library. For a release download, get [SHA256SUMS](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/SHA256SUMS) alongside your chosen file. Run the verification command in that directory and check that the file you chose reports **OK** before installing.
+
+### Fedora
+
+Download the [Fedora RPM](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher-0.2.0-1.noarch.rpm).
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+sudo dnf install ./the-watcher-0.2.0-1.noarch.rpm
+the-watcher --demo
+```
+
+### Debian and Ubuntu
+
+Download the [Debian package](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher_0.2.0-1_all.deb).
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+sudo apt install ./the-watcher_0.2.0-1_all.deb
+the-watcher --demo
+```
+
+### Portable Python file
+
+Download [the-watcher.pyz](https://github.com/a1bext/the-watcher/releases/download/v0.2.0/the-watcher.pyz). Run it directly without installing anything system-wide.
+
+```sh
+sha256sum --check --ignore-missing SHA256SUMS
+python3 the-watcher.pyz --demo
+python3 the-watcher.pyz
+```
+
+<details>
+<summary><strong>Build from source and install for every user</strong></summary>
+
+Run these commands from the cloned repository. The build runs as your normal user. The final install command puts a root-owned copy in `/usr/local/bin` and replaces any existing file at that path.
+
+```sh
+python3 -B -m tools.build
+sudo install -Dm755 dist/the-watcher.pyz /usr/local/bin/the-watcher
+the-watcher --version
+```
+
+The packaged executable uses `/usr/bin/python3`. Check that it is version 3.10 or newer. For a different interpreter, use the portable file directly.
+
+</details>
+
+## Sudo and system-wide monitoring
+
+**Start without sudo** for your own apps. Administrators can add `--all-users` to inspect visible socket owners across accounts on a machine they manage. The dashboard marks this scope with **ALL** and appends the numeric UID to each app name. IP masking stays on.
+
+After installing the RPM or DEB, run one of these commands.
+
+```sh
+# Watch all visible users in the current network namespace
+sudo /usr/bin/the-watcher --all-users
+
+# Include local services and show their connected sockets
+sudo /usr/bin/the-watcher --all-users --loopback --view sockets
+
+# Print one masked, machine-readable snapshot
+sudo /usr/bin/the-watcher --all-users --json
+```
+
+For a manual installation, substitute `/usr/local/bin/the-watcher`. Use an installed, trusted copy for privileged monitoring. Running with sudo alone selects the root account. The broader view requires the explicit flag.
+
+<details>
+<summary><strong>Monitor a Docker container on your Linux host</strong></summary>
+
+Use a running container you administer. Replace `my-container` with its name. This example uses the installed RPM or DEB and the host's `nsenter` tool.
+
+```sh
+pid=$(docker inspect --format '{{.State.Pid}}' my-container) &&
+  [ "$pid" -gt 0 ] &&
+  sudo nsenter --target "$pid" --net -- /usr/bin/the-watcher --all-users
+```
+
+Only the network namespace changes. A container sharing its network with other containers or the host will show shared traffic. This command assumes a local Docker engine and an account already authorized to inspect the container.
+
+</details>
+
+## Usage
+
+Examples below use the installed command. In a source checkout, use `./the-watcher` instead.
+
+```sh
+# Compare session totals, including apps that have closed
+the-watcher --view usage
+
+# Start on First contact and ring the terminal bell for new peers
+the-watcher --view contacts --bell
+
+# Show TCP and connected UDP peers twice a second
+the-watcher --view sockets --interval 0.5
+
+# Print one table, then exit
+the-watcher --once --view apps
+
+# Print a masked JSON snapshot over a two-second interval
+the-watcher --json --interval 2
+
+# Show raw IPs in the terminal. Keep this view private.
+the-watcher --view sockets --reveal
+```
+
+<details>
+<summary><strong>Desktop alerts</strong></summary>
+
+Install the optional `notify-send` utility if your desktop does not already include it. Choose the command for your distribution.
+
+```sh
+# Fedora
+sudo dnf install libnotify
+
+# Debian or Ubuntu
+sudo apt install libnotify-bin
+```
+
+```sh
+the-watcher --notify --view contacts
+```
+
+The desktop sees a count such as “3 new contacts”. Notifications contain no app names or IP addresses. Alerts are grouped to at most one message per ten seconds. Your desktop may retain notification history. This option requires an interactive, non-root desktop session.
+
+</details>
+
+<details>
+<summary><strong>Offline country lookup</strong></summary>
+
+Supply a local, headerless CSV or CSV.gz with three fields per row, in order — first IP, last IP, two-letter country code. IPv4 and IPv6 ranges are supported. The [DB-IP Country Lite CSV](https://db-ip.com/db/download/ip-to-country-lite) is one compatible source. Follow the database provider's attribution terms. No database is bundled or downloaded automatically.
+
+```sh
+the-watcher --view sockets --geoip ~/Downloads/countries.csv.gz
+```
+
+Labels are approximate. The country is shown next to the masked peer. A country code describes an address range and cannot establish a person's location.
+
+</details>
+
+## Keyboard shortcuts
 
 | Key | Action |
 | --- | --- |
-| 1–4, Tab, ← → | Switch views |
-| ↑ ↓ or j k | Select a row |
-| Enter / Esc | Inspect an app / return or clear a filter |
-| / | Filter the table. Enter applies and Esc clears |
-| s | Cycle through combined rate, download, upload and name |
-| b | Reset the first-contact baseline to the current sockets |
-| n | Toggle the terminal bell for new contacts |
-| r | Reveal or mask IPs |
-| ? / q | Help / quit |
+| **1–5** or **Tab** | Choose a view |
+| **↑ ↓** or **j k** | Select a row |
+| **Enter** | Inspect sockets in Apps or minute totals in Usage |
+| **Esc** | Clear the search or return to the previous view |
+| **/** | Search the current table |
+| **s** | Sort Apps or Sockets by traffic, download, upload or name |
+| **b** | Clear first contacts and use current peers as the new baseline |
+| **n** | Toggle the terminal bell |
+| **r** | Reveal or mask IPs |
+| **?** or **q** | Open help or quit |
 
-A terminal of 100 × 24 or larger works best. Compact layouts start at 64 × 14. Use a true-color terminal or set `NO_COLOR=1`.
+For the full option list, run `the-watcher --help`. For monochrome output, use `--no-color`. The compact dashboard fits 64 × 14 cells. A UTF-8 terminal at 100 × 24 or larger gives the clearest view.
 
-## Command line
+## Privacy and accuracy
 
-```sh
-# Include connections to other programs on this machine
-./the-watcher --loopback
+- The monitor reads Linux socket and interface metadata. It collects no packet payloads, sends no telemetry and makes no DNS requests. Session history stays in memory.
+- Masking hides IP fields. Process names, UIDs in admin mode, PIDs, ports, interface names and optional country labels remain visible. Review snapshots before sharing.
+- Interface totals cover all users in the network namespace. VPNs and virtual interfaces can count the same bytes twice. Per-app totals include only TCP sockets with counters in consecutive samples. UDP bytes and short-lived connections may be missing.
+- A dash means no measurement is available. A zero means the sampled counter did not increase. A new peer can be an incoming connection. An alert alone says nothing about intent.
 
-# Show the contact log and ring the terminal bell when new peers appear
-./the-watcher --view contacts --bell
-
-# Print one masked, human-readable socket table
-./the-watcher --view sockets --once
-
-# Capture a masked JSON sample over a two-second interval
-./the-watcher --json --interval 2
-
-# Build a portable Python executable using only the standard library
-python3 -B -m tools.build
-python3 dist/the-watcher.pyz --demo
-```
-
-Use `--help` for the full list. When input or output is redirected, the program defaults to a single text snapshot. JSON uses bytes per second and `null` for unavailable rates. The program displays IPs in plain text if you explicitly use `--reveal`.
-
-## Privacy and limits
-
-- The Watcher opens no internet connections, calls no DNS or geolocation service, and captures no packet payloads. It reads kernel metadata and keeps history in RAM.
-- IPs are replaced with temporary labels such as `peer-003`. Process names, PIDs, interface names, ports and timing remain visible. Masking is a presentation feature. Review terminal output before sharing it.
-- Your user ID limits the socket list. Missing permissions or a process exiting can leave an owner marked `unknown`. Linux can shorten process names. Several programs with the same name appear together.
-- First contact means newly observed since the baseline. It does not identify which side opened the connection or determine whether a peer is trustworthy. An incoming TCP session can also appear.
-- The monitor samples periodically. It can miss brief connections, unconnected UDP traffic and traffic outside its namespace. Loopback is excluded by default.
-- If the kernel denies socket diagnostics, the program tries the Linux socket tables. A dash means unavailable or still sampling. Zero means a measured interval with no observed increase.
-
-## Development
-
-```sh
-make check
-```
-
-The tests use Python's standard library. A C compiler and Linux development headers enable an extra check against the native kernel data layout. The integration test connects only to its own temporary loopback listener. CI requires that test to run.
-
-Read [How it works](docs/how-it-works.md) for a worked example, source map and troubleshooting. See [Contributing](CONTRIBUTING.md) to propose a change.
-
-[MIT license](LICENSE)
+[How the counters work](docs/how-it-works.md) · [Report an issue](https://github.com/a1bext/the-watcher/issues/new/choose) · [Contribute](CONTRIBUTING.md) · [MIT license](LICENSE)

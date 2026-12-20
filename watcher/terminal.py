@@ -13,6 +13,7 @@ import tty
 from contextlib import contextmanager
 from functools import lru_cache
 
+from .extras import Notifier
 from .ui import Dashboard, Screen
 
 RESET = "\033[0m"
@@ -86,7 +87,8 @@ def fullscreen(fd: int):
         sys.stdout.flush()
 
 
-def run(ui: Dashboard, source, interval: float, colors: bool) -> None:
+def run(ui: Dashboard, source, interval: float, colors: bool,
+        notifier: Notifier | None = None) -> None:
     fd = sys.stdin.fileno()
     deadline = time.monotonic() + interval
     dirty, last_size = True, None
@@ -96,6 +98,9 @@ def run(ui: Dashboard, source, interval: float, colors: bool) -> None:
             if now >= deadline:
                 new = ui.m.update(source.read())
                 ui.notice = ""
+                if notifier and not notifier.tick(now, new):
+                    notifier = None
+                    ui.notice = "Desktop alerts disabled. Check your notification service."
                 if new and ui.bell:
                     sys.stdout.write("\a")
                 dirty = True
@@ -114,6 +119,8 @@ def run(ui: Dashboard, source, interval: float, colors: bool) -> None:
                 if data.endswith(b"\033") and select.select([fd], [], [], 0.025)[0]:
                     data += os.read(fd, 32)
                 for key in keys(data):
+                    if notifier and key == "b" and not ui.typing and not ui.help:
+                        notifier.pending = 0
                     if not ui.key(key):
                         return
                     dirty = True

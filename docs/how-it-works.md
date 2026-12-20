@@ -23,6 +23,14 @@ The first sample silently seeds the baseline. A later sample counts a contact wh
 
 Pressing **b** clears the event list and uses the currently visible sockets as the new baseline. Old minute counts remain in History. The session keeps at most 8,192 recently observed contact keys and 8,192 temporary IP labels. Evicted peers may appear as new if observed again. A newly discovered owner can also change a key.
 
+## Usage, scope and integrations in v0.2
+
+Socket comparisons preserve the kernel UID. When the operator explicitly requests `--all-users` and has an effective UID of zero, the collector includes other owners in the current network namespace. A label such as `firefox@1000` keeps one user's counters separate from another's. The socket UID can differ from the process holding a shared descriptor. The first readable PID remains an estimate.
+
+The Usage table adds the measured receive and acknowledged transmit deltas for each application across its sockets **before** calculating the tick's peak rate. It retains the most recent 1,024 measured app labels, with up to 120 observed minute buckets per label. Session totals survive an app closing. A label evicted under memory pressure starts again at zero. An interval with no TCP measurements produces no usage entry. History and Usage can differ substantially on a busy VPN or a machine with multiple users.
+
+Optional country lookup loads the operator's local range file once. The lookup uses binary search over separate IPv4 and IPv6 tables. No address is sent to the database provider. Desktop notifications pass only a count to `notify-send` and are disabled for root. JSON reports a socket's numeric UID and optional country code alongside `tcp_usage`, whose receive and transmit fields are **bytes**, while fields ending in `_Bps` are **bytes per second**.
+
 ## Verify a local change
 
 - Run `python3 -B -m unittest discover -s tests -v` after editing the code.
@@ -35,7 +43,7 @@ Pressing **b** clears the event list and uses the currently visible sockets as t
 | Symptom | Explanation and next step |
 | --- | --- |
 | Empty Apps view | There may be no sustained connected sockets for your user. Try the demo, then use `--loopback` for local services. |
-| TCP rates unavailable | A restricted environment can deny kernel socket diagnostics. Try a normal host terminal. No privilege escalation is required by the application. |
+| TCP rates unavailable | A restricted environment can deny kernel socket diagnostics. Try a normal host terminal. The default current-user view requires no sudo. |
 | Download graph moves while all apps are idle | Interface counters include other users, UDP and virtual interfaces. A short transfer can also finish between samples. |
 | Wrong-looking alignment | Use a UTF-8 monospace terminal, widen the window and try `--no-color`. |
 | Bell is silent | Check that terminal bells are enabled. The first sample is deliberately quiet. |
@@ -47,3 +55,5 @@ Pressing **b** clears the event list and uses the currently visible sockets as t
 - [Socket descriptors and inodes](https://man7.org/linux/man-pages/man5/proc_pid_fd.5.html)
 - [TCP fallback tables](https://docs.kernel.org/networking/proc_net_tcp.html)
 - [Linux TCP UAPI header](https://github.com/torvalds/linux/blob/master/include/uapi/linux/tcp.h)
+- [Linux network namespace selection](https://man7.org/linux/man-pages/man1/nsenter.1.html)
+- [DB-IP country range CSV specification](https://db-ip.com/db/format/ip-to-country-lite/csv.html)

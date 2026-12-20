@@ -7,11 +7,13 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from typing import Iterable
 
+from .extras import Countries
 from .linux import Flow, Pair, Sample
 
 Rate = tuple[float, float]
 MAX_CONTACTS = 8192
 MAX_EVENTS = 256
+MAX_APPS = 1024
 
 
 def stamp(wall: float) -> str:
@@ -64,6 +66,23 @@ class Minute:
     contacts: int = 0
 
 
+@dataclass
+class Usage:
+    total: Pair = (0, 0)
+    minutes: deque[Minute] = field(default_factory=lambda: deque(maxlen=120))
+    peak: float = 0
+
+    def record(self, start: float, change: Pair, elapsed: float) -> None:
+        if not self.minutes or self.minutes[-1].start != start:
+            self.minutes.append(Minute(start))
+        current = self.minutes[-1]
+        current.duration += elapsed
+        current.total = add([current.total, change])
+        current.peak = max(current.peak, sum(change) / elapsed)
+        self.peak = max(self.peak, current.peak)
+        self.total = add([self.total, change])
+
+
 @dataclass(frozen=True)
 class Event:
     wall: float
@@ -80,6 +99,8 @@ class Monitor:
         self.started = first.now
         self.link_rate: Rate | None = None
         self.total = (0, 0)
+        self.usage: OrderedDict[str, Usage] = OrderedDict()
+        self.countries: Countries | None = None
         self.rates: deque[Rate] = deque(maxlen=120)
         self.history: deque[Minute] = deque(maxlen=120)
         self.events: deque[Event] = deque(maxlen=MAX_EVENTS)
@@ -92,6 +113,9 @@ class Monitor:
     @property
     def age(self) -> float:
         return self.sample.now - self.started
+
+    def country(self, ip: str) -> str | None:
+        return self.countries.lookup(ip) if self.countries else None
 
     def alias(self, ip: str, reveal: bool = False) -> str:
         if reveal:
@@ -141,16 +165,25 @@ class Monitor:
 
         old_counts = {f.key: f.counters for f in old.flows}
         self.rows = []
+        changes: dict[str, Pair] = {}
         for flow in sample.flows:
             before = old_counts.get(flow.key)
             rate = None
             if before is not None and flow.counters is not None:
                 rx, tx = difference(flow.counters, before)
                 rate = rx / elapsed, tx / elapsed
+                changes[flow.app] = add([changes.get(flow.app, (0, 0)), (rx, tx)])
             self.rows.append(Reading(flow, rate))
         new = self._observe(sample)
         # Assign a sample to the wall-clock minute in which it ended.
         start = sample.wall // 60 * 60
+        for name, change in changes.items():
+            if name not in self.usage:
+                self.usage[name] = Usage()
+            self.usage[name].record(start, change, elapsed)
+            self.usage.move_to_end(name)
+            if len(self.usage) > MAX_APPS:
+                self.usage.popitem(last=False)
         if not self.history or self.history[-1].start != start:
             self.history.append(Minute(start))
         bucket = self.history[-1]
@@ -177,7 +210,8 @@ class Monitor:
             rows.append({
                 "app": f.app, "pid": f.pid, "protocol": f.proto, "state": f.state,
                 "local_port": f.port, "peer": self.alias(f.remote, reveal),
-                "peer_port": f.service,
+                "peer_port": f.service, "uid": f.uid,
+                "country": self.country(f.remote),
                 "tcp_rx_Bps": row.rate[0] if row.rate else None,
                 "tcp_tx_Bps": row.rate[1] if row.rate else None,
             })
@@ -188,4 +222,10 @@ class Monitor:
             "rx_Bps": self.link_rate[0] if self.link_rate else None,
             "tx_Bps": self.link_rate[1] if self.link_rate else None,
             "sockets": rows, "warnings": list(self.sample.warnings),
+            "all_users": self.sample.all_users,
+            "tcp_usage": [
+                {"app": name, "rx_bytes": record.total[0], "tx_bytes": record.total[1],
+                 "peak_Bps": record.peak}
+                for name, record in self.usage.items()
+            ],
         }

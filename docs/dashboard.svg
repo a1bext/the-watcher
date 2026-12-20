@@ -10,7 +10,7 @@
 <text x="534" y="27" text-anchor="middle" font-size="14" fill="#b3c5da">./the-watcher --demo</text>
 <rect x="14" y="55" width="1040" height="25" fill="#111c2b"/>
 <text x="34" y="73" fill="#54e4bf" font-weight="bold">◉  THE WATCHER</text>
-<text x="194" y="73" fill="#71879f" font-weight="normal">v0.1.0</text>
+<text x="194" y="73" fill="#71879f" font-weight="normal">v0.2.0</text>
 <text x="644" y="73" fill="#f6c26b" font-weight="bold">● DEMO</text>
 <text x="744" y="73" fill="#99aec4" font-weight="normal">IPs masked</text>
 <text x="954" y="73" fill="#e5eef8" font-weight="bold">14:31:15</text>
@@ -141,6 +141,7 @@
 <text x="114" y="223" fill="#99aec4" font-weight="bold"> 2 Sockets </text>
 <text x="234" y="223" fill="#99aec4" font-weight="bold"> 3 First contact (6) </text>
 <text x="454" y="223" fill="#99aec4" font-weight="bold"> 4 History </text>
+<text x="574" y="223" fill="#99aec4" font-weight="bold"> 5 Usage </text>
 <text x="934" y="223" fill="#99aec4" font-weight="normal">14 sockets</text>
 <text x="34" y="248" fill="#71879f" font-weight="normal">Current user  ·  measured TCP</text>
 <text x="854" y="248" fill="#71879f" font-weight="normal">sort traffic   1/8</text>

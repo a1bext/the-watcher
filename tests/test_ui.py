@@ -21,7 +21,7 @@ class DashboardTests(unittest.TestCase):
         self.ui = Dashboard(self.source.warm(), demo=True)
 
     def test_no_ip_leak_and_no_overlapping_cells(self):
-        for tab in range(4):
+        for tab in range(5):
             self.ui.switch(tab)
             for width in (64, 72, 79, 80, 90, 104, 132):
                 view = self.ui.render(width, 24)

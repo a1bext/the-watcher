@@ -59,6 +59,7 @@ class Sample:
     links: dict[str, Pair]
     flows: list[Flow]
     warnings: tuple[str, ...] = ()
+    all_users: bool = False
 
 
 def safe_name(value: str) -> str:
@@ -96,12 +97,13 @@ def proc_endpoint(field: str) -> tuple[str, int]:
     return address(raw), int(port, 16)
 
 
-def proc_flows(data: str, proto: str, uid: int) -> list[Flow]:
+def proc_flows(data: str, proto: str, uid: int | None) -> list[Flow]:
     result = []
     for line in data.splitlines()[1:]:
         fields = line.split()
         try:
-            if int(fields[7]) != uid:
+            owner = int(fields[7])
+            if uid is not None and owner != uid:
                 continue
             remote, service = proc_endpoint(fields[2])
             inode = int(fields[9])
@@ -109,20 +111,20 @@ def proc_flows(data: str, proto: str, uid: int) -> list[Flow]:
                 continue  # listeners, unconnected UDP and orphaned sockets
             local, port = proc_endpoint(fields[1])
             state = TCP_STATES.get(int(fields[3], 16), "?") if proto == "TCP" else "PEER"
-            result.append(Flow(proto, local, port, remote, service, state, uid, inode))
+            result.append(Flow(proto, local, port, remote, service, state, owner, inode))
         except (IndexError, ValueError, OverflowError):
             continue
     return result
 
 
-def diag_flow(body: bytes, uid: int) -> Flow | None:
+def diag_flow(body: bytes, uid: int | None) -> Flow | None:
     """Decode one inet_diag_msg and its aligned attributes."""
     if len(body) < 72:
         raise OSError("Short inet_diag_msg")
     family, state = body[0:2]
     owner, inode = struct.unpack_from("=II", body, 64)
     port, service = struct.unpack_from("!HH", body, 4)
-    if owner != uid or not inode or not service:
+    if (uid is not None and owner != uid) or not inode or not service:
         return None
     width = {socket.AF_INET: 4, socket.AF_INET6: 16}.get(family)
     if not width:
@@ -141,10 +143,10 @@ def diag_flow(body: bytes, uid: int) -> Flow | None:
         offset += (size + 3) & ~3
     return Flow("TCP", address(body[8:8 + width]), port,
                 address(body[24:24 + width]), service, TCP_STATES.get(state, "?"),
-                uid, inode, counters, body[44:52])
+                owner, inode, counters, body[44:52])
 
 
-def parse_dump(packet: bytes, uid: int) -> tuple[list[Flow], bool]:
+def parse_dump(packet: bytes, uid: int | None) -> tuple[list[Flow], bool]:
     """Parse a multipart dump datagram. Never use an interrupted dump."""
     result = []
     offset = 0
@@ -169,7 +171,7 @@ def parse_dump(packet: bytes, uid: int) -> tuple[list[Flow], bool]:
     return result, False
 
 
-def tcp_dump(family: int, uid: int) -> list[Flow]:
+def tcp_dump(family: int, uid: int | None) -> list[Flow]:
     """One read-only request to the local kernel. No IP socket is opened."""
     states = 0xFFFFFFFF & ~(1 << 10) & ~(1 << 6)
     request = struct.pack("=BBBBI48x", family, socket.IPPROTO_TCP,
@@ -190,7 +192,7 @@ def tcp_dump(family: int, uid: int) -> list[Flow]:
                 return result
 
 
-def owners(root: Path, wanted: set[int], uid: int) -> dict[int, tuple[str, int]]:
+def owners(root: Path, wanted: set[int], uid: int | None) -> dict[int, tuple[str, int]]:
     """Match visible socket references to the lowest readable PID once."""
     result = {}
     if not wanted:
@@ -202,7 +204,7 @@ def owners(root: Path, wanted: set[int], uid: int) -> dict[int, tuple[str, int]]
     for pid in pids:
         path = root / str(pid)
         try:
-            if path.stat().st_uid != uid:
+            if uid is not None and path.stat().st_uid != uid:
                 continue
             name = None
             with os.scandir(path / "fd") as fds:
@@ -228,10 +230,13 @@ def owners(root: Path, wanted: set[int], uid: int) -> dict[int, tuple[str, int]]
 
 
 class LinuxSource:
-    def __init__(self, loopback: bool = False, root: Path = Path("/proc")):
+    def __init__(self, loopback: bool = False, root: Path = Path("/proc"),
+                 *, all_users: bool = False):
+        if all_users and os.geteuid() != 0:
+            raise PermissionError("--all-users requires root. Omit it to watch your own sockets.")
         self.root = root
         self.loopback = loopback
-        self.uid = os.getuid()
+        self.uid = None if all_users else os.getuid()
         self.fallback: set[int] = set()
 
     def read(self) -> Sample:
@@ -269,9 +274,10 @@ class LinuxSource:
         now, wall = time.monotonic(), time.time()
         mapping = owners(self.root, {f.inode for f in flows}, self.uid)
         for i, flow in enumerate(flows):
-            if flow.inode in mapping:
-                app, pid = mapping[flow.inode]
-                flows[i] = replace(flow, app=app, pid=pid)
+            app, pid = mapping.get(flow.inode, ("unknown", None))
+            if self.uid is None:
+                app = f"{app}@{flow.uid}"
+            flows[i] = replace(flow, app=app, pid=pid)
         if any(f.proto == "TCP" and f.counters is None for f in flows) and not self.fallback:
             warnings.append("some TCP counters unavailable")
-        return Sample(now, wall, links, flows, tuple(warnings))
+        return Sample(now, wall, links, flows, tuple(warnings), self.uid is None)

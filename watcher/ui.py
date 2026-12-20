@@ -19,7 +19,7 @@ BLUE = "#90acff"
 GOLD = "#f6c26b"
 BLACK = "#07171c"
 
-TABS = ("Apps", "Sockets", "First contact", "History")
+TABS = ("Apps", "Sockets", "First contact", "History", "Usage")
 SORTS = ("traffic", "download", "upload", "name")
 BLOCKS = "▁▂▃▄▅▆▇█"
 
@@ -124,6 +124,11 @@ class Dashboard:
         self.query = ""
         self.typing = False
 
+    def remote_label(self, ip: str, port: int) -> str:
+        country = self.m.country(ip)
+        label = peer(self.m.alias(ip, self.reveal), port)
+        return f"{country} {label}" if country else label
+
     def entries(self) -> list[Entry]:
         rows = []
         if self.tab == 0:
@@ -137,18 +142,29 @@ class Dashboard:
                 f = reading.flow
                 if self.drill and f.app != self.drill:
                     continue
-                host = peer(self.m.alias(f.remote, self.reveal), f.service)
+                host = self.remote_label(f.remote, f.service)
                 cols = [f.app, str(f.pid or "—"), f.proto, host, f.state, *rate_cols(reading.rate)]
                 local = peer(f.local, f.port) if self.reveal else f"local:{f.port}"
                 detail = f"{f.proto}  {local}  ↔  {host}  ·  {f.state}"
                 rows.append(Entry(f.key, cols, reading.rate, detail))
         elif self.tab == 2:
             for e in self.m.events:
-                host = peer(self.m.alias(e.remote, self.reveal), e.service)
+                host = self.remote_label(e.remote, e.service)
                 cols = [stamp(e.wall), e.app, str(e.pid or "—"), e.proto, host]
                 rows.append(Entry((e,), cols, None, f"{e.app}  ·  {e.proto}  ·  {host}"))
+        elif self.tab == 4 and not self.drill:
+            by_bytes = sorted(self.m.usage.items(), key=lambda item: -sum(item[1].total))
+            for name, usage in by_bytes:
+                cols = [name, size(usage.total[0]), size(usage.total[1]), size(usage.peak, True)]
+                detail = f"{name}  ·  {size(sum(usage.total))} combined  ·  Enter for minute history"
+                rows.append(Entry((name,), cols, None, detail))
         else:
-            for bucket in reversed(self.m.history):
+            if self.drill:
+                record = self.m.usage.get(self.drill)
+                history = record.minutes if record else ()
+            else:
+                history = self.m.history
+            for bucket in reversed(history):
                 cols = [stamp(bucket.start), size(bucket.total[0]), size(bucket.total[1]),
                         size(bucket.peak, True), str(bucket.contacts)]
                 rows.append(Entry((bucket.start,), cols, None,
@@ -186,21 +202,21 @@ class Dashboard:
             return False
         if self.help or key == "?":
             self.help = not self.help
-        elif key in ("1", "2", "3", "4"):
+        elif key in ("1", "2", "3", "4", "5"):
             self.switch(int(key) - 1)
         elif key in ("tab", "right", "left"):
-            self.switch((self.tab + (-1 if key == "left" else 1)) % 4)
+            self.switch((self.tab + (-1 if key == "left" else 1)) % len(TABS))
         elif key in ("up", "k", "j", "down", "enter"):
             rows = self.entries()
             if rows:
                 self.select(rows)
                 if key == "enter":
-                    if self.tab == 0:
+                    if self.tab in (0, 4) and not self.drill:
                         target = rows[self.index].key[0]
-                        self.switch(1)
+                        self.switch(1 if self.tab == 0 else 4)
                         self.drill = target
                     elif self.drill:
-                        self.switch(0)
+                        self.switch(4 if self.tab == 4 else 0)
                 else:
                     self.index = max(0, min(len(rows) - 1, self.index + (1 if key in ("j", "down") else -1)))
                     self.focus = rows[self.index].key
@@ -208,7 +224,7 @@ class Dashboard:
             if self.query:
                 self.query = ""
             elif self.drill:
-                self.switch(0)
+                self.switch(4 if self.tab == 4 else 0)
             self.focus, self.index = None, 0
         elif key == "/":
             self.typing = True
@@ -232,7 +248,8 @@ class Dashboard:
         s.put(0, 2, "◉  THE WATCHER", MINT, True)
         if w >= 78:
             s.put(0, 18, "v" + __version__, DIM)
-        s.put(0, w - 41, "● DEMO" if self.demo else "● LIVE", GOLD if self.demo else MINT, True)
+        mode = "● DEMO" if self.demo else "● ALL" if m.sample.all_users else "● LIVE"
+        s.put(0, w - 41, mode, MINT if mode == "● LIVE" else GOLD, True)
         s.put(0, w - 31, "IPs visible" if self.reveal else "IPs masked", GOLD if self.reveal else SUB)
         s.right(0, w - 2, stamp(m.sample.wall), TEXT, True)
         links = ", ".join(sorted(m.sample.links)) or "no active counters"
@@ -249,13 +266,15 @@ class Dashboard:
         s.backgrounds[6] = PANEL
         x = 1
         for i, name in enumerate(TABS):
-            if i == 2 and w >= 78:
+            if i == 2 and w < 84:
+                name = "Contacts"
+            if i == 2 and w >= 84:
                 name = f"{name} ({len(m.events)})"
             label = f" {i + 1} {name} "
             s.put(6, x, label, BLACK if self.tab == i else SUB, True,
                   MINT if self.tab == i else None)
             x += len(label) + 1
-        if w >= 78:
+        if w >= 88:
             s.right(6, w - 2, f"{len(m.rows)} sockets", SUB)
 
     def layout(self, width: int) -> list[tuple[str, int, str]]:
@@ -275,8 +294,11 @@ class Dashboard:
         if self.tab == 2:
             return [("TIME", -11, GOLD), ("APPLICATION", -16, TEXT), ("PID", 8, SUB),
                     ("NET", 7, SUB), ("NEW PEER", -(width - 48), TEXT)]
+        if self.tab == 4 and not self.drill:
+            return [("APPLICATION", -min(28, width - 48), TEXT), ("TCP RX", 14, MINT),
+                    ("TCP TX", 14, BLUE), ("PEAK", 15, TEXT)]
         return [("MINUTE", -10, TEXT), ("RECEIVED", 13, MINT), ("SENT", 13, BLUE),
-                ("PEAK", 15, TEXT), ("NEW", 8, GOLD)]
+                ("PEAK", 15, TEXT), ("NEW", 0 if self.drill else 8, GOLD)]
 
     def table(self, s: Screen, rows: list[Entry], capacity: int, interactive: bool) -> None:
         self.select(rows)
@@ -311,8 +333,9 @@ class Dashboard:
                     s.put(y, x + a, "━" * (b - a), BLUE)
                     s.put(y, x + b, "─" * (scale - b), RULE)
         if not rows:
-            empty = ["No connected apps for this user", "No connected sockets",
-                     "No new peers since baseline", "Collecting the first interval"][self.tab]
+            empty = ["No connected apps", "No connected sockets",
+                     "No new peers since baseline", "Collecting the first interval",
+                     "No measured TCP usage yet"][self.tab]
             s.put(9, 4, "No matching rows" if self.query else empty, SUB)
 
     def render(self, width: int, height: int, interactive: bool = True) -> Screen:
@@ -328,13 +351,17 @@ class Dashboard:
             return self.guide(s)
         self.top(s)
         self.table(s, rows, height - 13, interactive)
-        context = ["Current user  ·  measured TCP", "Current user  ·  TCP + connected UDP",
-                   "Since " + stamp(self.m.baseline), "Interface totals  ·  up to 120 minutes"][self.tab]
+        scope = "All users" if self.m.sample.all_users else "Current user"
+        context = [scope + "  ·  measured TCP", scope + "  ·  TCP + connected UDP",
+                   "Since " + stamp(self.m.baseline), "Interface totals  ·  up to 120 minutes",
+                   scope + "  ·  session TCP totals"][self.tab]
         if self.drill:
             context = self.drill + "  ·  Esc back"
         if self.query or self.typing:
             context = "Find  /" + self.query + ("▏" if self.typing else "")
         order = "sort " + SORTS[self.sort] if self.tab < 2 else "newest first"
+        if self.tab == 4 and not self.drill:
+            order = "most bytes"
         count = f"{self.index + 1 if rows else 0}/{len(rows)}"
         if not interactive:
             count = str(len(rows)) + " rows"
@@ -347,7 +374,7 @@ class Dashboard:
         note, color = "Listening for first contacts  ·  b reset baseline", DIM
         if self.m.events:
             e = self.m.events[0]
-            host = peer(self.m.alias(e.remote, self.reveal), e.service)
+            host = self.remote_label(e.remote, e.service)
             note, color = f"+  {stamp(e.wall)}   {e.app}  ·  {e.proto}  ·  {host}   first seen", GOLD
         if self.m.sample.warnings:
             note, color = " ! " + "  ·  ".join(self.m.sample.warnings), GOLD
@@ -371,8 +398,8 @@ class Dashboard:
 
     def guide(self, s: Screen) -> Screen:
         guide = (
-            ("1 2 3 4 / Tab", "Change views    ↑ ↓ or j k    Select"),
-            ("Enter / Esc", "Inspect an app or return"),
+            ("1–5 / Tab", "Change views    ↑ ↓ or j k    Select"),
+            ("Enter / Esc", "Inspect an app in Apps or Usage / return"),
             ("/", "Find a row. Enter applies, Esc clears"),
             ("s", "Sort by total rate, download, upload, name"),
             ("b", "Use current peers as a fresh baseline"),
@@ -384,6 +411,7 @@ class Dashboard:
             ("App rates", "Only sampled TCP. A dash means unavailable"),
             ("First contact", "New app, protocol, remote IP or port"),
             ("History", "Session only. NEW counts first contacts"),
+            ("Usage", "TCP bytes by app, including closed apps"),
         )
         s.put(0, 2, "◉  THE WATCHER    /    KEYS & SCOPE", MINT, True, PANEL)
         for y, (key, label) in enumerate(guide, 2):

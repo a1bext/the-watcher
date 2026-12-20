@@ -16,5 +16,5 @@ with tempfile.TemporaryDirectory() as tmp:
         shutil.copyfile(module, stage / "watcher" / module.name)
     shutil.copyfile(root / "LICENSE", stage / "LICENSE")
     (stage / "__main__.py").write_text("from watcher.__main__ import main\nraise SystemExit(main())\n")
-    zipapp.create_archive(stage, dest, interpreter="/usr/bin/env python3", compressed=True)
+    zipapp.create_archive(stage, dest, interpreter="/usr/bin/python3 -I", compressed=True)
 print(dest.name)
