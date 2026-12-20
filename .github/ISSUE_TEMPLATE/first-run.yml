@@ -1,0 +1,31 @@
+name: First-run feedback
+description: Tell us how your first minute with The Watcher went.
+title: "[First run] "
+body:
+  - type: markdown
+    attributes:
+      value: This feedback is public. Please leave out IPs, account names, network details and screenshots of live traffic.
+  - type: input
+    id: distro
+    attributes:
+      label: Which Linux distribution did you use?
+      placeholder: Fedora, Debian, Ubuntu, Arch…
+  - type: dropdown
+    id: result
+    attributes:
+      label: How far did you get?
+      options:
+        - I could not start the app
+        - I opened the dashboard
+        - I saw a new peer in the demo
+        - I saw a new peer in a live session
+        - I tried another feature
+    validations:
+      required: true
+  - type: textarea
+    id: experience
+    attributes:
+      label: What helped or got in the way?
+      placeholder: A sentence is enough. What were you trying to find out?
+    validations:
+      required: true

@@ -7,7 +7,7 @@
 <h2 align="center">A privacy-focused network monitor for Linux</h2>
 
 <p align="center">
-  <strong>See which apps are online, who they contact and how much data they move.</strong><br>
+  <strong>Which app just connected to a new address? Which one is using your bandwidth?</strong><br>
   Masked IPs by default · Session-only history · No account · No sudo for everyday use
 </p>
 
@@ -19,8 +19,10 @@
 </p>
 
 <p align="center">
-  <a href="#quick-start">Quick start</a> ·
-  <a href="#install">Install</a> ·
+  <a href="#quick-start"><strong>Try the demo</strong></a> ·
+  <a href="#fedora">Fedora RPM</a> ·
+  <a href="#debian-and-ubuntu">Debian / Ubuntu</a> ·
+  <a href="#portable-python-file">Portable Python</a> ·
   <a href="#sudo-and-system-wide-monitoring">Sudo</a> ·
   <a href="#usage">Usage</a> ·
   <a href="#keyboard-shortcuts">Keys</a> ·
@@ -28,13 +30,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/dashboard.svg" width="100%" alt="The Watcher demo with per-app TCP rates, masked first contacts and the new Usage tab">
-  <br><em>Demo data. Mint shows downloads and blue shows uploads.</em>
+  <img src="docs/demo.gif" width="100%" alt="Set a baseline with b, press 3 to see two new masked peers, then press 5 and Enter to inspect Firefox traffic by minute.">
+  <br><em>15-second demo with synthetic traffic.</em> · <a href="docs/dashboard.svg">Still image</a>
 </p>
 
 ## Quick start
 
-Try the dashboard with synthetic traffic in a Linux terminal with Python 3.10 or newer.
+Try it in a Linux terminal with Git and Python 3.10 or newer. The demo uses synthetic data and needs no sudo or system-wide install.
 
 ```sh
 git clone https://github.com/a1bext/the-watcher.git
@@ -42,9 +44,13 @@ cd the-watcher
 ./the-watcher --demo
 ```
 
-Press **5**, select an app and press **Enter** to see its history. Press **q** to exit. Start a live session with `./the-watcher`.
+1. Press **b** to remember the current connections, then **3** to open **First contact**. Wait up to eight seconds for a new masked peer.
+2. Press **5**, select an app and press **Enter** to see its TCP usage by minute.
+3. Press **q** to quit. Run `./the-watcher` to watch your own apps.
 
-**Try this experiment.** Press **b** to remember current connections. Open an app, then press **3** to see new peers. Filter the table with **/** and the app's name. Press **r** to reveal addresses and again to mask them.
+**On your machine**, press **b**, open a website and press **3**. Use **/** to filter by browser name. If the browser reused an existing connection, there may be no new entry.
+
+[Did you spot a new peer? Share first-run feedback](https://github.com/a1bext/the-watcher/issues/new?template=first-run.yml) with your distro and the first thing that helped or got in the way. No logs needed.
 
 ## Highlights
 
@@ -57,6 +63,8 @@ Press **5**, select an app and press **Enter** to see its history. Press **q** t
 | **5 · Usage** | How many TCP bytes did each app transfer during this session, including apps that have closed? |
 
 **New in v0.2** — per-app minute history, desktop notifications, offline country labels and an opt-in administrator view. [Read the release notes](docs/releases/v0.2.0.md).
+
+In three 60-second runs of the synthetic demo, median CPU use was 0.47% of one core and median peak memory was 19.91 MiB. Live monitoring adds socket and process lookups. [See the measurements or run your own test](docs/benchmark.md).
 
 ## Install
 
