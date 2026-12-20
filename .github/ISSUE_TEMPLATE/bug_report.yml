@@ -1,0 +1,25 @@
+name: Bug report
+description: Report a reproducible issue using the smallest example you can share.
+body:
+  - type: markdown
+    attributes:
+      value: Please use the demo or synthetic data. Remove private IPs, process names, paths and any account information before posting.
+  - type: input
+    id: environment
+    attributes:
+      label: Linux distribution, Python version and terminal
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: Can you reproduce this with ./the-watcher --demo?
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what did you expect?
+    validations:
+      required: true

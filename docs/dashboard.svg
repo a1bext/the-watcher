@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1068" height="619" viewBox="0 0 1068 619" role="img" aria-labelledby="title desc">
+<title id="title">The Watcher · simulated Linux network traffic</title>
+<desc id="desc">A terminal dashboard showing traffic rates for eight applications, masked IP addresses and the latest new peer.</desc>
+<rect width="1068" height="619" rx="16" fill="#0b111b"/>
+<path d="M0 44 V16 Q0 0 16 0 H1052 Q1068 0 1068 16 V44 Z" fill="#192434"/>
+<circle cx="25" cy="22" r="5.5" fill="#ff857f"/>
+<circle cx="45" cy="22" r="5.5" fill="#efc46d"/>
+<circle cx="65" cy="22" r="5.5" fill="#63d8b0"/>
+<g font-family="DejaVu Sans Mono, Liberation Mono, monospace" font-size="16" xml:space="preserve">
+<text x="534" y="27" text-anchor="middle" font-size="14" fill="#b3c5da">./the-watcher --demo</text>
+<rect x="14" y="55" width="1040" height="25" fill="#111c2b"/>
+<text x="34" y="73" fill="#54e4bf" font-weight="bold">◉  THE WATCHER</text>
+<text x="194" y="73" fill="#71879f" font-weight="normal">v0.1.0</text>
+<text x="644" y="73" fill="#f6c26b" font-weight="bold">● DEMO</text>
+<text x="744" y="73" fill="#99aec4" font-weight="normal">IPs masked</text>
+<text x="954" y="73" fill="#e5eef8" font-weight="bold">14:31:15</text>
+<text x="34" y="123" fill="#99aec4" font-weight="bold">INTERFACES</text>
+<text x="164" y="123" fill="#e5eef8" font-weight="normal">wlp2s0</text>
+<text x="864" y="123" fill="#99aec4" font-weight="normal">SESSION  00:01:15</text>
+<text x="34" y="148" fill="#54e4bf" font-weight="bold">↓ Download</text>
+<text x="184" y="148" fill="#e5eef8" font-weight="bold">1.34 MiB/s</text>
+<rect x="314" y="147.0" width="9" height="5.0" fill="#54e4bf"/>
+<rect x="324" y="144.5" width="9" height="7.5" fill="#54e4bf"/>
+<rect x="334" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="344" y="144.5" width="9" height="7.5" fill="#54e4bf"/>
+<rect x="354" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="364" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="374" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="384" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="394" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="404" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="414" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="424" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="434" y="132.0" width="9" height="20.0" fill="#54e4bf"/>
+<rect x="444" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="454" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="464" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="474" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="484" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="494" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="504" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="514" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="524" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="534" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="544" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="554" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="564" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="574" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="584" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="594" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="604" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="614" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="624" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="634" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="644" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="654" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="664" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="674" y="132.0" width="9" height="20.0" fill="#54e4bf"/>
+<rect x="684" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="694" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="704" y="132.0" width="9" height="20.0" fill="#54e4bf"/>
+<rect x="714" y="132.0" width="9" height="20.0" fill="#54e4bf"/>
+<rect x="724" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="734" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="744" y="132.0" width="9" height="20.0" fill="#54e4bf"/>
+<rect x="754" y="134.5" width="9" height="17.5" fill="#54e4bf"/>
+<rect x="764" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="774" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="784" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="794" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="804" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="814" y="137.0" width="9" height="15.0" fill="#54e4bf"/>
+<rect x="824" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="834" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<rect x="844" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="854" y="139.5" width="9" height="12.5" fill="#54e4bf"/>
+<rect x="864" y="142.0" width="9" height="10.0" fill="#54e4bf"/>
+<text x="964" y="148" fill="#54e4bf" font-weight="normal">131 MiB</text>
+<text x="34" y="173" fill="#90acff" font-weight="bold">↑ Upload</text>
+<text x="194" y="173" fill="#e5eef8" font-weight="bold">471 KiB/s</text>
+<rect x="314" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="324" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="334" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="344" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="354" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="364" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="374" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="384" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="394" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="404" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="414" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="424" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="434" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="444" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="454" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="464" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="474" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="484" y="157.0" width="9" height="20.0" fill="#90acff"/>
+<rect x="494" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="504" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="514" y="157.0" width="9" height="20.0" fill="#90acff"/>
+<rect x="524" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="534" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="544" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="554" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="564" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="574" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="584" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="594" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="604" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="614" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="624" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="634" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="644" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="654" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="664" y="167.0" width="9" height="10.0" fill="#90acff"/>
+<rect x="674" y="169.5" width="9" height="7.5" fill="#90acff"/>
+<rect x="684" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="694" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="704" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="714" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="724" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="734" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="744" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="754" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="764" y="157.0" width="9" height="20.0" fill="#90acff"/>
+<rect x="774" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="784" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="794" y="157.0" width="9" height="20.0" fill="#90acff"/>
+<rect x="804" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="814" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<rect x="824" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="834" y="159.5" width="9" height="17.5" fill="#90acff"/>
+<rect x="844" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="854" y="164.5" width="9" height="12.5" fill="#90acff"/>
+<rect x="864" y="162.0" width="9" height="15.0" fill="#90acff"/>
+<text x="954" y="173" fill="#90acff" font-weight="normal">33.3 MiB</text>
+<rect x="14" y="205" width="1040" height="25" fill="#111c2b"/>
+<rect x="24" y="205" width="80" height="25" fill="#54e4bf"/>
+<text x="24" y="223" fill="#07171c" font-weight="bold"> 1 Apps </text>
+<text x="114" y="223" fill="#99aec4" font-weight="bold"> 2 Sockets </text>
+<text x="234" y="223" fill="#99aec4" font-weight="bold"> 3 First contact (6) </text>
+<text x="454" y="223" fill="#99aec4" font-weight="bold"> 4 History </text>
+<text x="934" y="223" fill="#99aec4" font-weight="normal">14 sockets</text>
+<text x="34" y="248" fill="#71879f" font-weight="normal">Current user  ·  measured TCP</text>
+<text x="854" y="248" fill="#71879f" font-weight="normal">sort traffic   1/8</text>
+<text x="54" y="273" fill="#99aec4" font-weight="normal">APPLICATION</text>
+<text x="284" y="273" fill="#99aec4" font-weight="normal">PIDS</text>
+<text x="344" y="273" fill="#99aec4" font-weight="normal">SOCK</text>
+<text x="404" y="273" fill="#99aec4" font-weight="normal">PEERS</text>
+<text x="544" y="273" fill="#99aec4" font-weight="normal">TCP ↓</text>
+<text x="684" y="273" fill="#99aec4" font-weight="normal">TCP ↑</text>
+<text x="764" y="273" fill="#99aec4" font-weight="normal">ACTIVITY</text>
+<rect x="14" y="280" width="1040" height="25" fill="#16373d"/>
+<text x="24" y="298" fill="#54e4bf" font-weight="bold">›</text>
+<text x="54" y="298" fill="#e5eef8" font-weight="bold">firefox</text>
+<text x="314" y="298" fill="#99aec4" font-weight="normal">2</text>
+<text x="374" y="298" fill="#99aec4" font-weight="normal">5</text>
+<text x="444" y="298" fill="#99aec4" font-weight="normal">5</text>
+<text x="504" y="298" fill="#54e4bf" font-weight="normal">465 KiB/s</text>
+<text x="634" y="298" fill="#90acff" font-weight="normal">33.2 KiB/s</text>
+<rect x="764" y="292" width="250" height="4" fill="#54e4bf"/>
+<rect x="1014" y="292" width="20" height="4" fill="#90acff"/>
+<text x="54" y="323" fill="#e5eef8" font-weight="normal">dnf</text>
+<text x="314" y="323" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="323" fill="#99aec4" font-weight="normal">1</text>
+<text x="444" y="323" fill="#99aec4" font-weight="normal">1</text>
+<text x="504" y="323" fill="#54e4bf" font-weight="normal">451 KiB/s</text>
+<text x="634" y="323" fill="#90acff" font-weight="normal">27.2 KiB/s</text>
+<rect x="764" y="317" width="240" height="4" fill="#54e4bf"/>
+<rect x="1004" y="317" width="20" height="4" fill="#90acff"/>
+<rect x="1024" y="317" width="10" height="1" fill="#27384b"/>
+<text x="54" y="348" fill="#e5eef8" font-weight="normal">syncthing</text>
+<text x="314" y="348" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="348" fill="#99aec4" font-weight="normal">1</text>
+<text x="444" y="348" fill="#99aec4" font-weight="normal">1</text>
+<text x="494" y="348" fill="#54e4bf" font-weight="normal">63.2 KiB/s</text>
+<text x="644" y="348" fill="#90acff" font-weight="normal">358 KiB/s</text>
+<rect x="764" y="342" width="30" height="4" fill="#54e4bf"/>
+<rect x="794" y="342" width="200" height="4" fill="#90acff"/>
+<rect x="994" y="342" width="40" height="1" fill="#27384b"/>
+<text x="54" y="373" fill="#e5eef8" font-weight="normal">podman</text>
+<text x="314" y="373" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="373" fill="#99aec4" font-weight="normal">1</text>
+<text x="444" y="373" fill="#99aec4" font-weight="normal">1</text>
+<text x="504" y="373" fill="#54e4bf" font-weight="normal">196 KiB/s</text>
+<text x="634" y="373" fill="#90acff" font-weight="normal">22.3 KiB/s</text>
+<rect x="764" y="367" width="110" height="4" fill="#54e4bf"/>
+<rect x="874" y="367" width="10" height="4" fill="#90acff"/>
+<rect x="884" y="367" width="150" height="1" fill="#27384b"/>
+<text x="54" y="398" fill="#e5eef8" font-weight="normal">code</text>
+<text x="314" y="398" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="398" fill="#99aec4" font-weight="normal">2</text>
+<text x="444" y="398" fill="#99aec4" font-weight="normal">2</text>
+<text x="504" y="398" fill="#54e4bf" font-weight="normal">110 KiB/s</text>
+<text x="634" y="398" fill="#90acff" font-weight="normal">15.1 KiB/s</text>
+<rect x="764" y="392" width="60" height="4" fill="#54e4bf"/>
+<rect x="824" y="392" width="10" height="4" fill="#90acff"/>
+<rect x="834" y="392" width="200" height="1" fill="#27384b"/>
+<text x="54" y="423" fill="#e5eef8" font-weight="normal">spotify</text>
+<text x="314" y="423" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="423" fill="#99aec4" font-weight="normal">1</text>
+<text x="444" y="423" fill="#99aec4" font-weight="normal">1</text>
+<text x="494" y="423" fill="#54e4bf" font-weight="normal">45.4 KiB/s</text>
+<text x="634" y="423" fill="#90acff" font-weight="normal">5.05 KiB/s</text>
+<rect x="764" y="417" width="20" height="4" fill="#54e4bf"/>
+<rect x="784" y="417" width="10" height="4" fill="#90acff"/>
+<rect x="794" y="417" width="240" height="1" fill="#27384b"/>
+<text x="54" y="448" fill="#e5eef8" font-weight="normal">signal</text>
+<text x="314" y="448" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="448" fill="#99aec4" font-weight="normal">2</text>
+<text x="444" y="448" fill="#99aec4" font-weight="normal">2</text>
+<text x="494" y="448" fill="#54e4bf" font-weight="normal">6.29 KiB/s</text>
+<text x="634" y="448" fill="#90acff" font-weight="normal">1.91 KiB/s</text>
+<rect x="764" y="442" width="270" height="1" fill="#27384b"/>
+<text x="54" y="473" fill="#e5eef8" font-weight="normal">ssh</text>
+<text x="314" y="473" fill="#99aec4" font-weight="normal">1</text>
+<text x="374" y="473" fill="#99aec4" font-weight="normal">1</text>
+<text x="444" y="473" fill="#99aec4" font-weight="normal">1</text>
+<text x="524" y="473" fill="#54e4bf" font-weight="normal">362 B/s</text>
+<text x="664" y="473" fill="#90acff" font-weight="normal">723 B/s</text>
+<rect x="764" y="467" width="270" height="1" fill="#27384b"/>
+<text x="34" y="523" fill="#99aec4" font-weight="normal">firefox  ·  PID  4218, 4611</text>
+<rect x="14" y="542" width="1040" height="1" fill="#27384b"/>
+<text x="34" y="573" fill="#f6c26b" font-weight="normal">+  14:31:12   signal  ·  UDP  ·  peer-014:443   first seen</text>
+<rect x="14" y="580" width="1040" height="25" fill="#111c2b"/>
+<text x="34" y="598" fill="#99aec4" font-weight="normal">↑↓ select    ↵ inspect    / find    s sort    b baseline    r IPs    ? help    q quit</text>
+</g></svg>
