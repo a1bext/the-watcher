@@ -31,7 +31,7 @@
 
 <p align="center">
   <img src="docs/demo.gif" width="100%" alt="Set a baseline with b, press 3 to see two new masked peers, then press 5 and Enter to inspect Firefox traffic by minute.">
-  <br><em>15-second demo with synthetic traffic.</em> · <a href="docs/dashboard.svg">Still image</a>
+  <br><em>15-second demo with synthetic traffic.</em> · Still image in <a href="docs/dashboard.png">PNG</a> or <a href="docs/dashboard.svg">SVG</a>
 </p>
 
 ## Quick start
